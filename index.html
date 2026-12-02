@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Admission Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #eef2f7; color: #1e293b; }
+    header { background: #0f172a; color: #fff; padding: 20px; text-align: center; }
+    .box { max-width: 650px; margin: 25px auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+    button { margin-top: 18px; width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    #slip { display: none; margin-top: 20px; padding: 15px; background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>University Admission Portal</h1>
+    <p>Fall 2026 Online Application System</p>
+  </header>
+
+  <div class="box">
+    <h2>Student Application Form</h2>
+    <form id="admForm">
+      <label>Full Name</label>
+      <input type="text" id="sname" required placeholder="Enter student name">
+
+      <label>Email Address</label>
+      <input type="email" id="semail" required placeholder="student@example.com">
+
+      <label>Program</label>
+      <select id="sprog">
+        <option>BS Computer Science</option>
+        <option>BS Software Engineering</option>
+        <option>BS Electrical Engineering</option>
+        <option>BBA</option>
+      </select>
+
+      <label>Intermediate / Last Marks (%)</label>
+      <input type="number" id="smarks" min="40" max="100" required placeholder="e.g. 82">
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <div id="slip"></div>
+  </div>
+
+  <script>
+    document.getElementById('admForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('sname').value;
+      const prog = document.getElementById('sprog').value;
+      const marks = document.getElementById('smarks').value;
+      const appId = 'ADM-' + Math.floor(100000 + Math.random() * 900000);
+      const status = marks >= 60 ? 'Eligible for Merit Review' : 'Under Standard Review';
+      const slip = document.getElementById('slip');
+      slip.style.display = 'block';
+      slip.innerHTML = `<strong>Application Submitted!</strong><br>Tracking ID: <b>${appId}</b><br>Name: ${name}<br>Program: ${prog}<br>Status: ${status}`;
+    });
+  </script>
+</body>
+</html>
